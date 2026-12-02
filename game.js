@@ -10,7 +10,7 @@ const ERAS = [
     units: [
       { id: 'club', name: 'Sopalı', icon: '🦴', cost: 25, hp: 60, dmg: 8, speed: 0.14, range: 2.8, cooldown: 40, model: 'soldier', scale: 1.5, color: 0xd97706 },
       { id: 'slinger', name: 'Sapanlı', icon: '🪨', cost: 45, hp: 40, dmg: 10, speed: 0.12, range: 12, cooldown: 55, model: 'soldier', scale: 1.4, color: 0xb45309 },
-      { id: 'dino', name: 'Ağır Savaşçı', icon: '🦖', cost: 110, hp: 160, dmg: 22, speed: 0.16, range: 3.4, cooldown: 50, model: 'robot', scale: 0.75, color: 0x15803d }
+      { id: 'dino', name: 'Ağır Savaşçı', icon: '🦖', cost: 110, hp: 160, dmg: 22, speed: 0.16, range: 3.4, cooldown: 50, model: 'horse', scale: 3.5, color: 0x15803d }
     ]
   },
   {
@@ -20,9 +20,9 @@ const ERAS = [
     turretCost: 200,
     turretDmg: 22,
     units: [
-      { id: 'knight', name: 'Şövalye', icon: '⚔️', cost: 60, hp: 130, dmg: 18, speed: 0.15, range: 3.0, cooldown: 38, model: 'soldier', scale: 1.6, color: 0x475569 },
-      { id: 'archer', name: 'Okçu', icon: '🏹', cost: 90, hp: 80, dmg: 20, speed: 0.13, range: 15, cooldown: 45, model: 'soldier', scale: 1.5, color: 0x0369a1 },
-      { id: 'catapult', name: 'Mancınık', icon: '🪵', cost: 200, hp: 260, dmg: 45, speed: 0.09, range: 18, cooldown: 85, model: 'robot', scale: 0.85, color: 0x92400e }
+      { id: 'knight', name: 'Şövalye', icon: '⚔️', cost: 60, hp: 130, dmg: 18, speed: 0.15, range: 3.0, cooldown: 38, model: 'soldier', scale: 3.0, color: 0x475569 },
+      { id: 'archer', name: 'Okçu', icon: '🏹', cost: 90, hp: 80, dmg: 20, speed: 0.13, range: 15, cooldown: 45, model: 'soldier', scale: 2.8, color: 0x0369a1 },
+      { id: 'catapult', name: 'Mancınık', icon: '🪵', cost: 200, hp: 260, dmg: 45, speed: 0.09, range: 18, cooldown: 85, model: 'truck', scale: 3.8, color: 0x92400e }
     ]
   },
   {
@@ -32,9 +32,9 @@ const ERAS = [
     turretCost: 350,
     turretDmg: 35,
     units: [
-      { id: 'musketeer', name: 'Tüfekçi', icon: '🔫', cost: 110, hp: 170, dmg: 30, speed: 0.15, range: 14, cooldown: 42, model: 'soldier', scale: 1.6, color: 0x1d4ed8 },
-      { id: 'cavalry', name: 'Süvari', icon: '🐎', cost: 180, hp: 280, dmg: 40, speed: 0.21, range: 3.5, cooldown: 35, model: 'robot', scale: 0.8, color: 0xb91c1c },
-      { id: 'cannon', name: 'Topçu', icon: '💣', cost: 340, hp: 380, dmg: 75, speed: 0.095, range: 20, cooldown: 80, model: 'robot', scale: 0.95, color: 0x1e293b }
+      { id: 'musketeer', name: 'Tüfekçi', icon: '🔫', cost: 110, hp: 170, dmg: 30, speed: 0.15, range: 14, cooldown: 42, model: 'soldier', scale: 3.0, color: 0x1d4ed8 },
+      { id: 'cavalry', name: 'Süvari', icon: '🐎', cost: 180, hp: 280, dmg: 40, speed: 0.21, range: 3.5, cooldown: 35, model: 'horse', scale: 3.6, color: 0xb91c1c },
+      { id: 'cannon', name: 'Topçu', icon: '💣', cost: 340, hp: 380, dmg: 75, speed: 0.095, range: 20, cooldown: 80, model: 'truck', scale: 4.0, color: 0x1e293b }
     ]
   },
   {
@@ -44,9 +44,9 @@ const ERAS = [
     turretCost: 600,
     turretDmg: 55,
     units: [
-      { id: 'soldier', name: 'Piyade', icon: '🪖', cost: 180, hp: 260, dmg: 45, speed: 0.17, range: 16, cooldown: 30, model: 'soldier', scale: 1.7, color: 0x15803d },
-      { id: 'sniper', name: 'Keskin Nişancı', icon: '🎯', cost: 280, hp: 180, dmg: 85, speed: 0.14, range: 24, cooldown: 65, model: 'soldier', scale: 1.6, color: 0x0f172a },
-      { id: 'tank', name: 'Tank Mech', icon: '🛡️', cost: 550, hp: 750, dmg: 110, speed: 0.11, range: 17, cooldown: 70, model: 'robot', scale: 1.05, color: 0x3f6212 }
+      { id: 'soldier', name: 'Piyade', icon: '🪖', cost: 180, hp: 260, dmg: 45, speed: 0.17, range: 16, cooldown: 30, model: 'soldier', scale: 3.0, color: 0x15803d },
+      { id: 'sniper', name: 'Keskin Nişancı', icon: '🎯', cost: 280, hp: 180, dmg: 85, speed: 0.14, range: 24, cooldown: 65, model: 'soldier', scale: 2.9, color: 0x0f172a },
+      { id: 'tank', name: 'Tank Araç', icon: '🛡️', cost: 550, hp: 750, dmg: 110, speed: 0.11, range: 17, cooldown: 70, model: 'truck', scale: 4.2, color: 0x3f6212 }
     ]
   },
   {
@@ -56,9 +56,9 @@ const ERAS = [
     turretCost: 1000,
     turretDmg: 90,
     units: [
-      { id: 'cyborg', name: 'Siborg', icon: '🤖', cost: 300, hp: 450, dmg: 75, speed: 0.19, range: 17, cooldown: 25, model: 'robot', scale: 0.85, color: 0x0284c7 },
-      { id: 'laser', name: 'Lazer Birlik', icon: '⚡', cost: 480, hp: 350, dmg: 120, speed: 0.16, range: 22, cooldown: 40, model: 'soldier', scale: 1.75, color: 0x7c3aed },
-      { id: 'mech', name: 'Titan Mech', icon: '🦾', cost: 950, hp: 1400, dmg: 200, speed: 0.12, range: 19, cooldown: 55, model: 'robot', scale: 1.25, color: 0xdb2777 }
+      { id: 'cyborg', name: 'Siborg', icon: '🤖', cost: 300, hp: 450, dmg: 75, speed: 0.19, range: 17, cooldown: 25, model: 'robot', scale: 3.3, color: 0x0284c7 },
+      { id: 'laser', name: 'Lazer Birlik', icon: '⚡', cost: 480, hp: 350, dmg: 120, speed: 0.16, range: 22, cooldown: 40, model: 'soldier', scale: 3.1, color: 0x7c3aed },
+      { id: 'mech', name: 'Titan Mech', icon: '🦾', cost: 950, hp: 1400, dmg: 200, speed: 0.12, range: 19, cooldown: 55, model: 'robot', scale: 4.8, color: 0xdb2777 }
     ]
   }
 ];
@@ -77,10 +77,12 @@ let state = null;
 // Three.js Değişkenleri
 let scene, camera, renderer, clock;
 let p1CastleMesh, p2CastleMesh, p1TurretMesh, p2TurretMesh;
-const gltfCache = { soldier: null, robot: null };
+const gltfCache = { soldier: null, robot: null, horse: null, truck: null };
 const MODEL_URLS = {
   soldier: './models/Soldier.glb',
-  robot: './models/RobotExpressive.glb'
+  robot: './models/RobotExpressive.glb',
+  horse: './models/Horse.glb',
+  truck: './models/CesiumMilkTruck.glb'
 };
 
 // DOM Elemanları
@@ -215,7 +217,7 @@ function createUnitMesh(unitDef, side) {
     const size = new THREE.Vector3();
     box.getSize(size);
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const targetHeight = unitDef.model === 'robot' ? 3.8 : 3.0;
+    const targetHeight = unitDef.scale || 3.0;
     const normScale = targetHeight / maxDim;
     model.scale.setScalar(normScale);
 
