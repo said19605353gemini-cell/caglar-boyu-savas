@@ -510,55 +510,192 @@ function updateHud() {
 function draw() {
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
+  // Modern Gökyüzü & Paralaks Arka Plan
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+  skyGrad.addColorStop(0, '#0f172a');
+  skyGrad.addColorStop(0.55, '#1e3a8a');
+  skyGrad.addColorStop(1, '#38bdf8');
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, CANVAS_W, GROUND_Y);
+
+  // Güneş / Ay
+  ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
+  ctx.beginPath();
+  ctx.arc(CANVAS_W * 0.5, 95, 36, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(253, 224, 71, 0.2)';
+  ctx.beginPath();
+  ctx.arc(CANVAS_W * 0.5, 95, 54, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Uzak Dağlar
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.moveTo(0, GROUND_Y);
+  ctx.lineTo(180, GROUND_Y - 90);
+  ctx.lineTo(380, GROUND_Y);
+  ctx.lineTo(580, GROUND_Y - 115);
+  ctx.lineTo(820, GROUND_Y);
+  ctx.lineTo(1020, GROUND_Y - 85);
+  ctx.lineTo(CANVAS_W, GROUND_Y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Zemin
+  const groundGrad = ctx.createLinearGradient(0, GROUND_Y, 0, CANVAS_H);
+  groundGrad.addColorStop(0, '#15803d');
+  groundGrad.addColorStop(0.2, '#166534');
+  groundGrad.addColorStop(1, '#052e16');
+  ctx.fillStyle = groundGrad;
+  ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
+
+  ctx.fillStyle = '#22c55e';
+  ctx.fillRect(0, GROUND_Y, CANVAS_W, 4);
+
   // Kaleler
-  drawCastle(P1_CASTLE_X, state.p1);
-  drawCastle(P2_CASTLE_X, state.p2);
+  drawCastle(P1_CASTLE_X, state.p1, 1);
+  drawCastle(P2_CASTLE_X, state.p2, 2);
 
-  // Birimler
+  // Birimler (Modern Vektör Karakterler)
   state.units.forEach((u) => {
-    ctx.fillStyle = u.color;
-    ctx.fillRect(u.x - 14, u.y - 38, 28, 38);
-
-    ctx.font = '20px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(u.icon, u.x, u.y - 12);
-
-    // Can barı
-    const pct = Math.max(0, u.hp / u.maxHp);
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(u.x - 15, u.y - 46, 30, 5);
-    ctx.fillStyle = u.side === 1 ? '#22c55e' : '#ef4444';
-    ctx.fillRect(u.x - 15, u.y - 46, 30 * pct, 5);
+    drawUnit(u);
   });
 
   // Mermiler
-  ctx.fillStyle = '#fbbf24';
   state.projectiles.forEach((p) => {
+    ctx.fillStyle = '#fbbf24';
+    ctx.shadowColor = '#f59e0b';
+    ctx.shadowBlur = 10;
     ctx.beginPath();
     ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.shadowBlur = 0;
   });
 
   // Efektler
   state.effects.forEach((ef) => {
     if (ef.type === 'meteor') {
-      ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+      const grad = ctx.createRadialGradient(ef.x, ef.y, 2, ef.x, ef.y, 22);
+      grad.addColorStop(0, '#fef08a');
+      grad.addColorStop(0.5, '#ef4444');
+      grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+      ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(ef.x, ef.y, 16, 0, Math.PI * 2);
+      ctx.arc(ef.x, ef.y, 22, 0, Math.PI * 2);
       ctx.fill();
     }
   });
 }
 
-function drawCastle(x, player) {
-  ctx.fillStyle = ERAS[player.era].castleColor;
-  ctx.fillRect(x, GROUND_Y - CASTLE_H, CASTLE_W, CASTLE_H);
-  ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(x, GROUND_Y - CASTLE_H, CASTLE_W, CASTLE_H);
+function drawUnit(u) {
+  const dir = u.side === 1 ? 1 : -1;
+  const walk = Math.sin(state.tick * 0.25 + u.x * 0.05) * 5;
+  const x = u.x;
+  const y = u.y;
 
+  ctx.save();
+  // Gölge
+  ctx.fillStyle = 'rgba(0,0,0,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(x, y, 14, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Bacaklar
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x - 4, y - 14);
+  ctx.lineTo(x - 6 + walk, y - 2);
+  ctx.moveTo(x + 4, y - 14);
+  ctx.lineTo(x + 6 - walk, y - 2);
+  ctx.stroke();
+
+  // Gövde (Zırh / Renk)
+  ctx.fillStyle = u.color;
+  ctx.beginPath();
+  ctx.roundRect(x - 10, y - 34, 20, 22, 5);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  // Kafa
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.arc(x, y - 41, 7, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Kask / Şapka
+  ctx.fillStyle = u.side === 1 ? '#38bdf8' : '#f87171';
+  ctx.beginPath();
+  ctx.arc(x, y - 43, 7.5, Math.PI, 0);
+  ctx.fill();
+
+  // Silah / Kalkan
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(x + dir * 8, y - 24);
+  ctx.lineTo(x + dir * 20, y - 30 + (u.cdTimer > 0 ? 6 : 0));
+  ctx.stroke();
+
+  // Can barı
+  const pct = Math.max(0, u.hp / u.maxHp);
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+  ctx.fillRect(x - 16, y - 56, 32, 5);
+  ctx.fillStyle = u.side === 1 ? '#22c55e' : '#ef4444';
+  ctx.fillRect(x - 16, y - 56, 32 * pct, 5);
+  ctx.restore();
+}
+
+function drawCastle(x, player, side) {
+  const color = ERAS[player.era].castleColor;
+  ctx.save();
+  // Kale Gövdesi
+  const grad = ctx.createLinearGradient(x, GROUND_Y - CASTLE_H, x + CASTLE_W, GROUND_Y);
+  grad.addColorStop(0, color);
+  grad.addColorStop(1, '#0f172a');
+  ctx.fillStyle = grad;
+  ctx.fillRect(x, GROUND_Y - CASTLE_H, CASTLE_W, CASTLE_H);
+
+  // Mazgallar
+  ctx.fillStyle = color;
+  for (let i = 0; i < 4; i++) {
+    ctx.fillRect(x + i * 26, GROUND_Y - CASTLE_H - 12, 16, 12);
+  }
+
+  // Kapı
+  ctx.fillStyle = '#1e293b';
+  ctx.beginPath();
+  ctx.roundRect(x + CASTLE_W / 2 - 16, GROUND_Y - 48, 32, 48, [16, 16, 0, 0]);
+  ctx.fill();
+
+  // Bayrak
+  const flagX = x + CASTLE_W / 2;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(flagX, GROUND_Y - CASTLE_H - 12);
+  ctx.lineTo(flagX, GROUND_Y - CASTLE_H - 46);
+  ctx.stroke();
+
+  ctx.fillStyle = side === 1 ? '#38bdf8' : '#ef4444';
+  ctx.beginPath();
+  ctx.moveTo(flagX, GROUND_Y - CASTLE_H - 46);
+  ctx.lineTo(flagX + (side === 1 ? 24 : -24), GROUND_Y - CASTLE_H - 38);
+  ctx.lineTo(flagX, GROUND_Y - CASTLE_H - 30);
+  ctx.closePath();
+  ctx.fill();
+
+  // Savunma Kulesi
   if (player.turret) {
     ctx.fillStyle = '#fbbf24';
-    ctx.fillRect(x + CASTLE_W / 2 - 12, GROUND_Y - CASTLE_H - 24, 24, 24);
+    ctx.beginPath();
+    ctx.roundRect(x + CASTLE_W / 2 - 14, GROUND_Y - CASTLE_H - 32, 28, 22, 4);
+    ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(x + CASTLE_W / 2 + (side === 1 ? 6 : -18), GROUND_Y - CASTLE_H - 25, 14, 6);
   }
+  ctx.restore();
 }
