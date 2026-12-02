@@ -1,14 +1,13 @@
-// Firebase Yapılandırması
-// Kendi Firebase Console (https://console.firebase.google.com/) projenizden aldığınız bilgileri buraya yapıştırın.
-// Firestore Database'i "Test Mode" (veya uygun güvenlik kuralları) ile aktif etmeyi unutmayın.
-
+// Firebase Yapılandırması (webrtcoyungerizekali)
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyD8uZJSDLBQCHGjtQFTkrHTEtxIVbOH6s4",
+  authDomain: "webrtcoyungerizekali.firebaseapp.com",
+  databaseURL: "https://webrtcoyungerizekali-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "webrtcoyungerizekali",
+  storageBucket: "webrtcoyungerizekali.firebasestorage.app",
+  messagingSenderId: "249942258044",
+  appId: "1:249942258044:web:03b1de4b5321083c6874f9",
+  measurementId: "G-1XBJ3BHMXB"
 };
 
 let db = null;
