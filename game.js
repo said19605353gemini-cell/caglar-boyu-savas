@@ -210,7 +210,8 @@ function createUnitMesh(unitDef, side) {
   const cached = gltfCache[unitDef.model];
   if (cached) {
     const wrapper = new THREE.Group();
-    const model = cached.scene.clone(true);
+    const model = THREE.SkeletonUtils ? THREE.SkeletonUtils.clone(cached.scene) : cached.scene.clone(true);
+    model.updateMatrixWorld(true);
 
     // Modelin gerçek boyutunu ölç ve 3.2 birim yüksekliğe normalize et
     const box = new THREE.Box3().setFromObject(model);
