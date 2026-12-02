@@ -79,8 +79,8 @@ let scene, camera, renderer, clock;
 let p1CastleMesh, p2CastleMesh, p1TurretMesh, p2TurretMesh;
 const gltfCache = { soldier: null, robot: null };
 const MODEL_URLS = {
-  soldier: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/Soldier.glb',
-  robot: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/RobotExpressive/RobotExpressive.glb'
+  soldier: './models/Soldier.glb',
+  robot: './models/RobotExpressive.glb'
 };
 
 // DOM Elemanları
