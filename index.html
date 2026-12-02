@@ -8,6 +8,9 @@
   <!-- Firebase SDK (Compat for zero-build GitHub Pages compatibility) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <!-- Three.js & GLTFLoader (3D .glb/.gltf desteği) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
 </head>
 <body>
   <!-- LOBBY OVERLAY -->
@@ -79,10 +82,8 @@
       </div>
     </header>
 
-    <!-- Main Canvas -->
-    <main class="canvas-container">
-      <canvas id="game-canvas" width="1200" height="520"></canvas>
-    </main>
+    <!-- Main 3D Viewport -->
+    <main class="canvas-container" id="three-container"></main>
 
     <!-- Bottom Controls -->
     <footer class="hud-bottom">

@@ -1,95 +1,87 @@
-// Çağlar Boyu Savaş — Oyun Motoru & WebRTC Senkronizasyonu
+// Çağlar Boyu Savaş — 3D Three.js (.glb/.gltf) + WebRTC Senkronizasyonu
 
 const ERAS = [
   {
     name: 'Taş Devri',
     evolveCost: 400,
-    castleColor: '#78716c',
+    castleColor: 0x78716c,
     turretCost: 100,
     turretDmg: 12,
     units: [
-      { id: 'club', name: 'Sopalı', icon: '🦴', cost: 25, hp: 60, dmg: 8, speed: 1.4, range: 28, cooldown: 40, color: '#d97706' },
-      { id: 'slinger', name: 'Sapanlı', icon: '🪨', cost: 45, hp: 40, dmg: 10, speed: 1.2, range: 130, cooldown: 55, color: '#b45309' },
-      { id: 'dino', name: 'Dino Binici', icon: '🦖', cost: 110, hp: 160, dmg: 22, speed: 1.6, range: 36, cooldown: 50, color: '#15803d' }
+      { id: 'club', name: 'Sopalı', icon: '🦴', cost: 25, hp: 60, dmg: 8, speed: 0.14, range: 2.8, cooldown: 40, model: 'soldier', scale: 1.5, color: 0xd97706 },
+      { id: 'slinger', name: 'Sapanlı', icon: '🪨', cost: 45, hp: 40, dmg: 10, speed: 0.12, range: 12, cooldown: 55, model: 'soldier', scale: 1.4, color: 0xb45309 },
+      { id: 'dino', name: 'Ağır Savaşçı', icon: '🦖', cost: 110, hp: 160, dmg: 22, speed: 0.16, range: 3.4, cooldown: 50, model: 'robot', scale: 0.75, color: 0x15803d }
     ]
   },
   {
     name: 'Orta Çağ',
     evolveCost: 900,
-    castleColor: '#64748b',
+    castleColor: 0x64748b,
     turretCost: 200,
     turretDmg: 22,
     units: [
-      { id: 'knight', name: 'Şövalye', icon: '⚔️', cost: 60, hp: 130, dmg: 18, speed: 1.5, range: 32, cooldown: 38, color: '#475569' },
-      { id: 'archer', name: 'Okçu', icon: '🏹', cost: 90, hp: 80, dmg: 20, speed: 1.3, range: 160, cooldown: 45, color: '#0369a1' },
-      { id: 'catapult', name: 'Mancınık', icon: '🪵', cost: 200, hp: 260, dmg: 45, speed: 0.9, range: 190, cooldown: 85, color: '#92400e' }
+      { id: 'knight', name: 'Şövalye', icon: '⚔️', cost: 60, hp: 130, dmg: 18, speed: 0.15, range: 3.0, cooldown: 38, model: 'soldier', scale: 1.6, color: 0x475569 },
+      { id: 'archer', name: 'Okçu', icon: '🏹', cost: 90, hp: 80, dmg: 20, speed: 0.13, range: 15, cooldown: 45, model: 'soldier', scale: 1.5, color: 0x0369a1 },
+      { id: 'catapult', name: 'Mancınık', icon: '🪵', cost: 200, hp: 260, dmg: 45, speed: 0.09, range: 18, cooldown: 85, model: 'robot', scale: 0.85, color: 0x92400e }
     ]
   },
   {
     name: 'Rönesans',
     evolveCost: 1800,
-    castleColor: '#a16207',
+    castleColor: 0xa16207,
     turretCost: 350,
     turretDmg: 35,
     units: [
-      { id: 'musketeer', name: 'Tüfekçi', icon: '🔫', cost: 110, hp: 170, dmg: 30, speed: 1.5, range: 150, cooldown: 42, color: '#1d4ed8' },
-      { id: 'cavalry', name: 'Süvari', icon: '🐎', cost: 180, hp: 280, dmg: 40, speed: 2.1, range: 36, cooldown: 35, color: '#b91c1c' },
-      { id: 'cannon', name: 'Topçu', icon: '💣', cost: 340, hp: 380, dmg: 75, speed: 0.95, range: 220, cooldown: 80, color: '#1e293b' }
+      { id: 'musketeer', name: 'Tüfekçi', icon: '🔫', cost: 110, hp: 170, dmg: 30, speed: 0.15, range: 14, cooldown: 42, model: 'soldier', scale: 1.6, color: 0x1d4ed8 },
+      { id: 'cavalry', name: 'Süvari', icon: '🐎', cost: 180, hp: 280, dmg: 40, speed: 0.21, range: 3.5, cooldown: 35, model: 'robot', scale: 0.8, color: 0xb91c1c },
+      { id: 'cannon', name: 'Topçu', icon: '💣', cost: 340, hp: 380, dmg: 75, speed: 0.095, range: 20, cooldown: 80, model: 'robot', scale: 0.95, color: 0x1e293b }
     ]
   },
   {
     name: 'Modern Çağ',
     evolveCost: 3200,
-    castleColor: '#334155',
+    castleColor: 0x334155,
     turretCost: 600,
     turretDmg: 55,
     units: [
-      { id: 'soldier', name: 'Piyade', icon: '🪖', cost: 180, hp: 260, dmg: 45, speed: 1.7, range: 170, cooldown: 30, color: '#15803d' },
-      { id: 'sniper', name: 'Keskin Nişancı', icon: '🎯', cost: 280, hp: 180, dmg: 85, speed: 1.4, range: 270, cooldown: 65, color: '#0f172a' },
-      { id: 'tank', name: 'Tank', icon: '🛡️', cost: 550, hp: 750, dmg: 110, speed: 1.1, range: 180, cooldown: 70, color: '#3f6212' }
+      { id: 'soldier', name: 'Piyade', icon: '🪖', cost: 180, hp: 260, dmg: 45, speed: 0.17, range: 16, cooldown: 30, model: 'soldier', scale: 1.7, color: 0x15803d },
+      { id: 'sniper', name: 'Keskin Nişancı', icon: '🎯', cost: 280, hp: 180, dmg: 85, speed: 0.14, range: 24, cooldown: 65, model: 'soldier', scale: 1.6, color: 0x0f172a },
+      { id: 'tank', name: 'Tank Mech', icon: '🛡️', cost: 550, hp: 750, dmg: 110, speed: 0.11, range: 17, cooldown: 70, model: 'robot', scale: 1.05, color: 0x3f6212 }
     ]
   },
   {
     name: 'Gelecek Çağı',
     evolveCost: 999999,
-    castleColor: '#0ea5e9',
+    castleColor: 0x0ea5e9,
     turretCost: 1000,
     turretDmg: 90,
     units: [
-      { id: 'cyborg', name: 'Siborg', icon: '🤖', cost: 300, hp: 450, dmg: 75, speed: 1.9, range: 180, cooldown: 25, color: '#0284c7' },
-      { id: 'laser', name: 'Lazer Birlik', icon: '⚡', cost: 480, hp: 350, dmg: 120, speed: 1.6, range: 260, cooldown: 40, color: '#7c3aed' },
-      { id: 'mech', name: 'Titan Mech', icon: '🦾', cost: 950, hp: 1400, dmg: 200, speed: 1.2, range: 200, cooldown: 55, color: '#db2777' }
+      { id: 'cyborg', name: 'Siborg', icon: '🤖', cost: 300, hp: 450, dmg: 75, speed: 0.19, range: 17, cooldown: 25, model: 'robot', scale: 0.85, color: 0x0284c7 },
+      { id: 'laser', name: 'Lazer Birlik', icon: '⚡', cost: 480, hp: 350, dmg: 120, speed: 0.16, range: 22, cooldown: 40, model: 'soldier', scale: 1.75, color: 0x7c3aed },
+      { id: 'mech', name: 'Titan Mech', icon: '🦾', cost: 950, hp: 1400, dmg: 200, speed: 0.12, range: 19, cooldown: 55, model: 'robot', scale: 1.25, color: 0xdb2777 }
     ]
   }
 ];
 
-const CANVAS_W = 1200;
-const CANVAS_H = 520;
-const GROUND_Y = 340;
-const CASTLE_W = 100;
-const CASTLE_H = 160;
-const P1_CASTLE_X = 30;
-const P2_CASTLE_X = CANVAS_W - 30 - CASTLE_W;
+// Dünya Koordinatları (-45 ile +45 arası)
+const P1_CASTLE_X = -38;
+const P2_CASTLE_X = 38;
 
 const rtc = new WebRTCManager();
 let isSingleplayer = false;
-let mySide = 1; // 1 = Sol (Host / Bot'a karşı), 2 = Sağ (Guest)
+let mySide = 1;
 let gameRunning = false;
 let animFrameId = null;
-
-// Oyun Durumu
 let state = null;
 
-function initGameState(p1Name, p2Name) {
-  state = {
-    p1: { name: p1Name, hp: 500, maxHp: 500, era: 0, gold: 150, xp: 0, turret: false, turretCd: 0, specialCd: 0 },
-    p2: { name: p2Name, hp: 500, maxHp: 500, era: 0, gold: 150, xp: 0, turret: false, turretCd: 0, specialCd: 0 },
-    units: [],
-    projectiles: [],
-    effects: [],
-    tick: 0
-  };
-}
+// Three.js Değişkenleri
+let scene, camera, renderer, clock;
+let p1CastleMesh, p2CastleMesh, p1TurretMesh, p2TurretMesh;
+const gltfCache = { soldier: null, robot: null };
+const MODEL_URLS = {
+  soldier: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/Soldier.glb',
+  robot: 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/RobotExpressive/RobotExpressive.glb'
+};
 
 // DOM Elemanları
 const lobbyScreen = document.getElementById('lobby-screen');
@@ -101,8 +93,151 @@ const roomStatus = document.getElementById('room-status');
 const statusText = document.getElementById('status-text');
 const roomCodeDisplay = document.getElementById('room-code-display');
 
-const canvas = document.getElementById('game-canvas');
-const ctx = canvas.getContext('2d');
+function initThree() {
+  const container = document.getElementById('three-container');
+  container.innerHTML = '';
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0f172a);
+  scene.fog = new THREE.Fog(0x0f172a, 45, 110);
+
+  camera = new THREE.PerspectiveCamera(45, container.clientWidth / (container.clientHeight || 500), 0.1, 200);
+  camera.position.set(0, 18, 52);
+  camera.lookAt(0, 3, 0);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(container.clientWidth, container.clientHeight || 500);
+  renderer.shadowMap.enabled = true;
+  container.appendChild(renderer.domElement);
+
+  clock = new THREE.Clock();
+
+  // Işıklar
+  const hemiLight = new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.9);
+  scene.add(hemiLight);
+
+  const dirLight = new THREE.DirectionalLight(0xfef08a, 1.2);
+  dirLight.position.set(20, 40, 25);
+  dirLight.castShadow = true;
+  scene.add(dirLight);
+
+  // Zemin
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(120, 30),
+    new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.9 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Yol şeridi
+  const road = new THREE.Mesh(
+    new THREE.PlaneGeometry(90, 8),
+    new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 })
+  );
+  road.rotation.x = -Math.PI / 2;
+  road.position.y = 0.02;
+  scene.add(road);
+
+  // Kaleler
+  p1CastleMesh = createCastleMesh(0x38bdf8);
+  p1CastleMesh.position.set(P1_CASTLE_X, 0, 0);
+  scene.add(p1CastleMesh);
+
+  p2CastleMesh = createCastleMesh(0xef4444);
+  p2CastleMesh.position.set(P2_CASTLE_X, 0, 0);
+  scene.add(p2CastleMesh);
+
+  p1TurretMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.8, 1.2, 2.2, 8),
+    new THREE.MeshStandardMaterial({ color: 0xfbbf24 })
+  );
+  p1TurretMesh.position.set(P1_CASTLE_X + 2, 10, 0);
+  p1TurretMesh.visible = false;
+  scene.add(p1TurretMesh);
+
+  p2TurretMesh = p1TurretMesh.clone();
+  p2TurretMesh.position.set(P2_CASTLE_X - 2, 10, 0);
+  p2TurretMesh.visible = false;
+  scene.add(p2TurretMesh);
+
+  // Ücretsiz .glb Modellerini Önbelleğe Al
+  const loader = new THREE.GLTFLoader();
+  Object.keys(MODEL_URLS).forEach((key) => {
+    loader.load(MODEL_URLS[key], (gltf) => {
+      gltfCache[key] = gltf;
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    if (!renderer || !container) return;
+    camera.aspect = container.clientWidth / (container.clientHeight || 500);
+    camera.updateProjectionMatrix();
+    renderer.setSize(container.clientWidth, container.clientHeight || 500);
+  });
+}
+
+function createCastleMesh(flagColor) {
+  const group = new THREE.Group();
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(7, 9, 7),
+    new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.7 })
+  );
+  base.position.y = 4.5;
+  base.castShadow = true;
+  group.add(base);
+
+  const flag = new THREE.Mesh(
+    new THREE.BoxGeometry(2.2, 1.2, 0.2),
+    new THREE.MeshStandardMaterial({ color: flagColor })
+  );
+  flag.position.set(0, 11.5, 0);
+  group.add(flag);
+
+  const pole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 0.1, 3.5),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+  );
+  pole.position.set(0, 10.5, 0);
+  group.add(pole);
+
+  return group;
+}
+
+function createUnitMesh(unitDef, side) {
+  const cached = gltfCache[unitDef.model];
+  if (cached) {
+    // SkeletonUtils olmadan basit klonlama için grup + animasyon
+    const model = cached.scene.clone(true);
+    model.scale.setScalar(unitDef.scale);
+    model.rotation.y = side === 1 ? Math.PI / 2 : -Math.PI / 2;
+    model.traverse((child) => {
+      if (child.isMesh) {
+        child.castShadow = true;
+      }
+    });
+    return { mesh: model, mixer: null };
+  }
+
+  // Model henüz yüklenmediyse 3D fallback
+  const fallback = new THREE.Mesh(
+    new THREE.BoxGeometry(1.4, 2.6, 1.4),
+    new THREE.MeshStandardMaterial({ color: unitDef.color })
+  );
+  fallback.position.y = 1.3;
+  return { mesh: fallback, mixer: null };
+}
+
+function initGameState(p1Name, p2Name) {
+  state = {
+    p1: { name: p1Name, hp: 500, maxHp: 500, era: 0, gold: 150, xp: 0, turret: false, turretCd: 0, specialCd: 0 },
+    p2: { name: p2Name, hp: 500, maxHp: 500, era: 0, gold: 150, xp: 0, turret: false, turretCd: 0, specialCd: 0 },
+    units: [],
+    projectiles: [],
+    effects: [],
+    tick: 0
+  };
+}
 
 // Başlangıç
 window.addEventListener('DOMContentLoaded', () => {
@@ -225,6 +360,7 @@ function startGame(p1Name, p2Name) {
   gameoverScreen.classList.add('hidden');
   gameScreen.classList.remove('hidden');
 
+  initThree();
   initGameState(p1Name, p2Name);
   renderUnitButtons();
   updateHud();
@@ -238,7 +374,6 @@ document.getElementById('btn-back-lobby').addEventListener('click', () => {
   location.reload();
 });
 
-// Kontroller
 function renderUnitButtons() {
   const container = document.getElementById('unit-buttons');
   container.innerHTML = '';
@@ -274,10 +409,14 @@ function spawnUnit(side, unitIndex, fromRemote) {
     player.gold = Math.max(0, player.gold - unitDef.cost);
   }
 
+  const startX = side === 1 ? P1_CASTLE_X + 4 : P2_CASTLE_X - 4;
+  const { mesh } = createUnitMesh(unitDef, side);
+  mesh.position.set(startX, 0, (Math.random() - 0.5) * 3);
+  scene.add(mesh);
+
   state.units.push({
     side,
-    x: side === 1 ? P1_CASTLE_X + CASTLE_W : P2_CASTLE_X,
-    y: GROUND_Y,
+    x: startX,
     hp: unitDef.hp,
     maxHp: unitDef.hp,
     dmg: unitDef.dmg,
@@ -285,9 +424,8 @@ function spawnUnit(side, unitIndex, fromRemote) {
     range: unitDef.range,
     cooldown: unitDef.cooldown,
     cdTimer: 0,
-    color: unitDef.color,
-    icon: unitDef.icon,
-    cost: unitDef.cost
+    cost: unitDef.cost,
+    mesh
   });
 }
 
@@ -302,6 +440,8 @@ function buyTurret(side, fromRemote) {
     if (!isSingleplayer) rtc.send({ type: 'turret', side });
   }
   player.turret = true;
+  if (side === 1) p1TurretMesh.visible = true;
+  else p2TurretMesh.visible = true;
 }
 
 function evolveEra(side, fromRemote) {
@@ -327,13 +467,18 @@ function triggerSpecial(side, fromRemote) {
   if (!fromRemote && !isSingleplayer) {
     rtc.send({ type: 'special', side });
   }
-  player.specialCd = 600; // 10 saniye
+  player.specialCd = 600;
 
-  // Meteor Yağmuru: Rakip birimlere hasar ver
   for (let i = 0; i < 6; i++) {
-    const targetX = 200 + Math.random() * (CANVAS_W - 400);
-    state.effects.push({ x: targetX, y: 0, targetY: GROUND_Y, life: 30, type: 'meteor' });
+    const meteor = new THREE.Mesh(
+      new THREE.SphereGeometry(1.2, 12, 12),
+      new THREE.MeshBasicMaterial({ color: 0xef4444 })
+    );
+    meteor.position.set((Math.random() - 0.5) * 60, 25, 0);
+    scene.add(meteor);
+    state.effects.push({ mesh: meteor, life: 35 });
   }
+
   state.units.forEach((u) => {
     if (u.side !== side) {
       u.hp -= 60 + player.era * 30;
@@ -341,18 +486,16 @@ function triggerSpecial(side, fromRemote) {
   });
 }
 
-// Oyun Döngüsü
 function gameLoop() {
   if (!gameRunning) return;
   update();
-  draw();
+  renderer.render(scene, camera);
   animFrameId = requestAnimationFrame(gameLoop);
 }
 
 function update() {
   state.tick++;
 
-  // Pasif Altın & Cooldown
   if (state.tick % 20 === 0) {
     state.p1.gold += 3 + state.p1.era * 2;
     state.p2.gold += 3 + state.p2.era * 2;
@@ -360,7 +503,6 @@ function update() {
   if (state.p1.specialCd > 0) state.p1.specialCd--;
   if (state.p2.specialCd > 0) state.p2.specialCd--;
 
-  // Bot Yapay Zekası
   if (isSingleplayer && state.tick % 90 === 0) {
     const bot = state.p2;
     if (bot.era < ERAS.length - 1 && bot.xp >= ERAS[bot.era].evolveCost) {
@@ -383,18 +525,21 @@ function update() {
       p.turretCd--;
       return;
     }
-    const castleX = side === 1 ? P1_CASTLE_X + CASTLE_W : P2_CASTLE_X;
-    const target = state.units.find((u) => u.side !== side && Math.abs(u.x - castleX) < 320);
+    const castleX = side === 1 ? P1_CASTLE_X + 3 : P2_CASTLE_X - 3;
+    const target = state.units.find((u) => u.side !== side && Math.abs(u.x - castleX) < 28);
     if (target) {
       p.turretCd = 45;
+      const projMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.45, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+      );
+      projMesh.position.set(castleX, 10, 0);
+      scene.add(projMesh);
       state.projectiles.push({
-        x: castleX,
-        y: GROUND_Y - CASTLE_H + 20,
+        mesh: projMesh,
         tx: target.x,
-        ty: target.y - 20,
         side,
-        dmg: ERAS[p.era].turretDmg,
-        speed: 9
+        dmg: ERAS[p.era].turretDmg
       });
     }
   });
@@ -404,7 +549,6 @@ function update() {
     if (u.cdTimer > 0) u.cdTimer--;
     const dir = u.side === 1 ? 1 : -1;
 
-    // En yakın düşman birimi veya kale
     let targetUnit = null;
     let minDist = Infinity;
     state.units.forEach((other) => {
@@ -417,7 +561,7 @@ function update() {
       }
     });
 
-    const enemyCastleX = u.side === 1 ? P2_CASTLE_X : P1_CASTLE_X + CASTLE_W;
+    const enemyCastleX = u.side === 1 ? P2_CASTLE_X - 3 : P1_CASTLE_X + 3;
     const castleDist = (enemyCastleX - u.x) * dir;
 
     if (targetUnit && minDist <= u.range) {
@@ -433,12 +577,14 @@ function update() {
       }
     } else {
       u.x += u.speed * dir;
+      u.mesh.position.x = u.x;
     }
   });
 
-  // Ölen Birimler -> Altın & XP
+  // Ölen Birimler
   state.units = state.units.filter((u) => {
     if (u.hp <= 0) {
+      scene.remove(u.mesh);
       const killer = u.side === 1 ? state.p2 : state.p1;
       killer.gold += Math.floor(u.cost * 0.6);
       killer.xp += Math.floor(u.cost * 1.2);
@@ -449,27 +595,32 @@ function update() {
 
   // Mermiler
   state.projectiles = state.projectiles.filter((proj) => {
-    const dx = proj.tx - proj.x;
-    const dy = proj.ty - proj.y;
+    const dx = proj.tx - proj.mesh.position.x;
+    const dy = 1.5 - proj.mesh.position.y;
     const dist = Math.hypot(dx, dy);
-    if (dist < 12) {
-      const hit = state.units.find((u) => u.side !== proj.side && Math.abs(u.x - proj.tx) < 35);
+    if (dist < 1.2) {
+      const hit = state.units.find((u) => u.side !== proj.side && Math.abs(u.x - proj.tx) < 3.5);
       if (hit) hit.hp -= proj.dmg;
+      scene.remove(proj.mesh);
       return false;
     }
-    proj.x += (dx / dist) * proj.speed;
-    proj.y += (dy / dist) * proj.speed;
+    proj.mesh.position.x += (dx / dist) * 0.8;
+    proj.mesh.position.y += (dy / dist) * 0.8;
     return true;
   });
 
   // Efektler
   state.effects = state.effects.filter((ef) => {
     ef.life--;
-    ef.y += (ef.targetY - ef.y) * 0.2;
-    return ef.life > 0;
+    ef.mesh.position.y -= 0.7;
+    if (ef.life <= 0) {
+      scene.remove(ef.mesh);
+      return false;
+    }
+    return true;
   });
 
-  // Oyun Bitişi Kontrolü
+  // Oyun Bitişi
   if (state.p1.hp <= 0 || state.p2.hp <= 0) {
     gameRunning = false;
     const p1Won = state.p2.hp <= 0;
@@ -505,197 +656,4 @@ function updateHud() {
   const specBtn = document.getElementById('btn-special');
   specBtn.disabled = me.specialCd > 0;
   specBtn.textContent = me.specialCd > 0 ? `☄️ Bekle (${Math.ceil(me.specialCd / 60)}s)` : '☄️ Özel Güç';
-}
-
-function draw() {
-  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-
-  // Modern Gökyüzü & Paralaks Arka Plan
-  const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-  skyGrad.addColorStop(0, '#0f172a');
-  skyGrad.addColorStop(0.55, '#1e3a8a');
-  skyGrad.addColorStop(1, '#38bdf8');
-  ctx.fillStyle = skyGrad;
-  ctx.fillRect(0, 0, CANVAS_W, GROUND_Y);
-
-  // Güneş / Ay
-  ctx.fillStyle = 'rgba(253, 224, 71, 0.9)';
-  ctx.beginPath();
-  ctx.arc(CANVAS_W * 0.5, 95, 36, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = 'rgba(253, 224, 71, 0.2)';
-  ctx.beginPath();
-  ctx.arc(CANVAS_W * 0.5, 95, 54, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Uzak Dağlar
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath();
-  ctx.moveTo(0, GROUND_Y);
-  ctx.lineTo(180, GROUND_Y - 90);
-  ctx.lineTo(380, GROUND_Y);
-  ctx.lineTo(580, GROUND_Y - 115);
-  ctx.lineTo(820, GROUND_Y);
-  ctx.lineTo(1020, GROUND_Y - 85);
-  ctx.lineTo(CANVAS_W, GROUND_Y);
-  ctx.closePath();
-  ctx.fill();
-
-  // Zemin
-  const groundGrad = ctx.createLinearGradient(0, GROUND_Y, 0, CANVAS_H);
-  groundGrad.addColorStop(0, '#15803d');
-  groundGrad.addColorStop(0.2, '#166534');
-  groundGrad.addColorStop(1, '#052e16');
-  ctx.fillStyle = groundGrad;
-  ctx.fillRect(0, GROUND_Y, CANVAS_W, CANVAS_H - GROUND_Y);
-
-  ctx.fillStyle = '#22c55e';
-  ctx.fillRect(0, GROUND_Y, CANVAS_W, 4);
-
-  // Kaleler
-  drawCastle(P1_CASTLE_X, state.p1, 1);
-  drawCastle(P2_CASTLE_X, state.p2, 2);
-
-  // Birimler (Modern Vektör Karakterler)
-  state.units.forEach((u) => {
-    drawUnit(u);
-  });
-
-  // Mermiler
-  state.projectiles.forEach((p) => {
-    ctx.fillStyle = '#fbbf24';
-    ctx.shadowColor = '#f59e0b';
-    ctx.shadowBlur = 10;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  });
-
-  // Efektler
-  state.effects.forEach((ef) => {
-    if (ef.type === 'meteor') {
-      const grad = ctx.createRadialGradient(ef.x, ef.y, 2, ef.x, ef.y, 22);
-      grad.addColorStop(0, '#fef08a');
-      grad.addColorStop(0.5, '#ef4444');
-      grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(ef.x, ef.y, 22, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  });
-}
-
-function drawUnit(u) {
-  const dir = u.side === 1 ? 1 : -1;
-  const walk = Math.sin(state.tick * 0.25 + u.x * 0.05) * 5;
-  const x = u.x;
-  const y = u.y;
-
-  ctx.save();
-  // Gölge
-  ctx.fillStyle = 'rgba(0,0,0,0.35)';
-  ctx.beginPath();
-  ctx.ellipse(x, y, 14, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Bacaklar
-  ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 4;
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(x - 4, y - 14);
-  ctx.lineTo(x - 6 + walk, y - 2);
-  ctx.moveTo(x + 4, y - 14);
-  ctx.lineTo(x + 6 - walk, y - 2);
-  ctx.stroke();
-
-  // Gövde (Zırh / Renk)
-  ctx.fillStyle = u.color;
-  ctx.beginPath();
-  ctx.roundRect(x - 10, y - 34, 20, 22, 5);
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-
-  // Kafa
-  ctx.fillStyle = '#fde68a';
-  ctx.beginPath();
-  ctx.arc(x, y - 41, 7, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Kask / Şapka
-  ctx.fillStyle = u.side === 1 ? '#38bdf8' : '#f87171';
-  ctx.beginPath();
-  ctx.arc(x, y - 43, 7.5, Math.PI, 0);
-  ctx.fill();
-
-  // Silah / Kalkan
-  ctx.strokeStyle = '#e2e8f0';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(x + dir * 8, y - 24);
-  ctx.lineTo(x + dir * 20, y - 30 + (u.cdTimer > 0 ? 6 : 0));
-  ctx.stroke();
-
-  // Can barı
-  const pct = Math.max(0, u.hp / u.maxHp);
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-  ctx.fillRect(x - 16, y - 56, 32, 5);
-  ctx.fillStyle = u.side === 1 ? '#22c55e' : '#ef4444';
-  ctx.fillRect(x - 16, y - 56, 32 * pct, 5);
-  ctx.restore();
-}
-
-function drawCastle(x, player, side) {
-  const color = ERAS[player.era].castleColor;
-  ctx.save();
-  // Kale Gövdesi
-  const grad = ctx.createLinearGradient(x, GROUND_Y - CASTLE_H, x + CASTLE_W, GROUND_Y);
-  grad.addColorStop(0, color);
-  grad.addColorStop(1, '#0f172a');
-  ctx.fillStyle = grad;
-  ctx.fillRect(x, GROUND_Y - CASTLE_H, CASTLE_W, CASTLE_H);
-
-  // Mazgallar
-  ctx.fillStyle = color;
-  for (let i = 0; i < 4; i++) {
-    ctx.fillRect(x + i * 26, GROUND_Y - CASTLE_H - 12, 16, 12);
-  }
-
-  // Kapı
-  ctx.fillStyle = '#1e293b';
-  ctx.beginPath();
-  ctx.roundRect(x + CASTLE_W / 2 - 16, GROUND_Y - 48, 32, 48, [16, 16, 0, 0]);
-  ctx.fill();
-
-  // Bayrak
-  const flagX = x + CASTLE_W / 2;
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(flagX, GROUND_Y - CASTLE_H - 12);
-  ctx.lineTo(flagX, GROUND_Y - CASTLE_H - 46);
-  ctx.stroke();
-
-  ctx.fillStyle = side === 1 ? '#38bdf8' : '#ef4444';
-  ctx.beginPath();
-  ctx.moveTo(flagX, GROUND_Y - CASTLE_H - 46);
-  ctx.lineTo(flagX + (side === 1 ? 24 : -24), GROUND_Y - CASTLE_H - 38);
-  ctx.lineTo(flagX, GROUND_Y - CASTLE_H - 30);
-  ctx.closePath();
-  ctx.fill();
-
-  // Savunma Kulesi
-  if (player.turret) {
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.roundRect(x + CASTLE_W / 2 - 14, GROUND_Y - CASTLE_H - 32, 28, 22, 4);
-    ctx.fill();
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(x + CASTLE_W / 2 + (side === 1 ? 6 : -18), GROUND_Y - CASTLE_H - 25, 14, 6);
-  }
-  ctx.restore();
 }
