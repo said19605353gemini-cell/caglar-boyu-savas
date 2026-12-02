@@ -207,16 +207,31 @@ function createCastleMesh(flagColor) {
 function createUnitMesh(unitDef, side) {
   const cached = gltfCache[unitDef.model];
   if (cached) {
-    // SkeletonUtils olmadan basit klonlama için grup + animasyon
+    const wrapper = new THREE.Group();
     const model = cached.scene.clone(true);
-    model.scale.setScalar(unitDef.scale);
+
+    // Modelin gerçek boyutunu ölç ve 3.2 birim yüksekliğe normalize et
+    const box = new THREE.Box3().setFromObject(model);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+    const maxDim = Math.max(size.x, size.y, size.z) || 1;
+    const targetHeight = unitDef.model === 'robot' ? 3.8 : 3.0;
+    const normScale = targetHeight / maxDim;
+    model.scale.setScalar(normScale);
+
+    // Zemine oturt
+    const scaledBox = new THREE.Box3().setFromObject(model);
+    model.position.y = -scaledBox.min.y;
     model.rotation.y = side === 1 ? Math.PI / 2 : -Math.PI / 2;
+
     model.traverse((child) => {
       if (child.isMesh) {
         child.castShadow = true;
       }
     });
-    return { mesh: model, mixer: null };
+
+    wrapper.add(model);
+    return { mesh: wrapper, mixer: null };
   }
 
   // Model henüz yüklenmediyse 3D fallback
